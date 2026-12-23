@@ -31,6 +31,9 @@ main { position:relative; }
 
 #topo { position:fixed; inset:0 0 auto; z-index:4; display:flex; align-items:center; gap:1.5rem; padding:.7rem var(--margem); color:var(--torra); transition:color .4s, background .4s; }
 #topo.claro { color:var(--creme); }
+#topo .marca { display:flex; align-items:center; gap:.55rem; }
+#topo .logo { width:2.6rem; height:2.6rem; color:var(--verde); transition:color .4s; }
+#topo.claro .logo { color:inherit; }
 /* keeps the menu readable over plants and rings */
 .js:not(.sem3d) #topo:not(.solido)::before { content:''; position:absolute; z-index:-1; inset:0 0 -2rem; pointer-events:none; background:linear-gradient(rgba(246,235,221,.92) 30%, rgba(246,235,221,0)); }
 .js:not(.sem3d) #topo.claro::before { background:linear-gradient(rgba(26,11,5,.85) 30%, rgba(26,11,5,0)); }
@@ -54,7 +57,10 @@ main { position:relative; }
 #entrar { background:var(--creme); color:var(--verde); }
 #entrar:hover { background:#fff; }
 #pct { font-variant-numeric:tabular-nums; }
-.anel { width:56px; height:56px; border-radius:50%; border:3px solid rgba(246,235,221,.2); border-top-color:var(--brasa); animation:girar .9s linear infinite; will-change:transform; }
+.selo { display:grid; place-items:center; }
+.selo > * { grid-area:1/1; }
+.selo .logo { width:7rem; height:7rem; }
+.anel { width:11rem; height:11rem; border-radius:50%; border:3px solid rgba(246,235,221,.2); border-top-color:var(--brasa); animation:girar .9s linear infinite; will-change:transform; }
 .pronta .anel { visibility:hidden; }
 @keyframes girar { to { transform:rotate(360deg); } }
 
@@ -65,7 +71,9 @@ main { position:relative; }
 .sem3d .escura { background:var(--torra); }
 
 @media (max-width:760px) {
-  #topo { flex-wrap:wrap; gap:.2rem 1rem; padding-block:.6rem; }
+  #topo { flex-wrap:wrap; justify-content:space-between; gap:.2rem .5rem; padding-block:.6rem; }
+  #topo .marca { gap:.4rem; }
+  #topo .logo { width:2.1rem; height:2.1rem; }
   #topo nav { order:3; width:100%; margin:0; justify-content:space-between; font-size:.95rem; }
   #som { margin-left:auto; }
   html { scroll-padding-top:6.5rem; }
