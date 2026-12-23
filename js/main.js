@@ -366,6 +366,7 @@ async function iniciar() {
     if (coberto) {
       indice = FIM; cabeca = 1; sentido = 0; passagem = null;
       cortina.style.visibility = 'hidden';
+      cenas.forEach(c => { c.texto.style.visibility = 'hidden'; });   // fixed text shows through the footer's slanted top
       return;
     }
     if (leve) { mira.x = Math.sin(agora / 3000) * 0.5; mira.y = Math.cos(agora / 4000) * 0.3; }
