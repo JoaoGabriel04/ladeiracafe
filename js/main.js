@@ -7,8 +7,8 @@ import { criarTuca } from './tuca.js';
 
 const IDS = ['cafezal', 'ladeira', 'torra', 'moagem', 'xicara'];
 const DESNIVEL = 60;   // world distance between scenes
-const DURACAO = [8, 8, 5, 12, 8];   // seconds: the fastest each scene can play, however hard the wheel is spun
-const PASSAGEM = 1.3;  // seconds the change of scene takes, never tied to the scroll
+const DURACAO = [6, 6, 4, 9.5, 6];   // seconds: the fastest each scene can play, however hard the wheel is spun
+const PASSAGEM = 1.1;  // seconds the change of scene takes, never tied to the scroll
 // files that exist in ativos/; anything else falls back to a placeholder
 const PRONTOS = new Set(['paisagem.webp', 'paisagem-p.webp', 'grama.webp', 'terra.webp', 'cafe-1.webp', 'cafe-2.webp', 'cafe-3.webp', 'cafe-4.webp', 'cafe-5.webp', 'cafe-6.webp', 'tuca.glb', 'tuca-bola.glb', 'xicara.glb']);
 
@@ -91,7 +91,9 @@ function cabecalho() {
   $('#dica').classList.toggle('claro', escura && !fim);
   emoldurar(document.body.matches('.presa') ? '#1F3B2C' : escura && !fim ? '#1A0B05' : '#F6EBDD');
   $('#topo').classList.toggle('solido', fim);
-  $('#pular').classList.toggle('fora', scrollY + innerHeight * 0.7 >= $('#depois').offsetTop);
+  const acabou = scrollY + innerHeight >= $('#depois').offsetTop - 2;   // the descent is over: "skip" gives way to "back to top"
+  $('#pular').classList.toggle('fora', acabou);
+  $('#subir').classList.toggle('fora', !acabou);
 }
 addEventListener('scroll', cabecalho, { passive: true });
 cabecalho();
@@ -193,16 +195,16 @@ async function iniciar() {
       }
       if (passagem.t >= 1) passagem = null;
     } else if (sentido) {
-      // left alone, a scene slows down near its end and drifts into the next one by itself
+      // left alone, a scene eases a little near its end before the next one
       const solto = pendente || indice === FIM || sentido < 0 || cabeca < 0.8;
-      const alvo = sentido * (sentido < 0 ? 1.6 : solto ? 1 : 0.25) / DURACAO[indice];
+      const alvo = sentido * (sentido < 0 ? 1.6 : solto ? 1 : 0.6) / DURACAO[indice];
       vel = mix(vel, alvo, 1 - Math.exp(-5 * dt));
       cabeca = limitar(cabeca + vel * dt, 0, 1);
       if (sentido > 0 && cabeca === 1) {
         if (indice < FIM) passagem = { para: indice + 1, em: 0, t: 0 };
         else { sentido = vel = 0; chegou = performance.now(); }
       } else if (sentido < 0 && cabeca === 0) {
-        if (indice && pendente) passagem = { para: indice - 1, em: 1, t: 0 };
+        if (indice) passagem = { para: indice - 1, em: 1, t: 0 };
         else sentido = vel = 0;
       }
     }
@@ -236,7 +238,7 @@ async function iniciar() {
     if (i >= 0) return saltar(i);
     modo = 'indo';
     lenis.start();
-    lenis.scrollTo(el, { duration: 1.3, lock: true, force: true, offset: -(parseFloat(getComputedStyle(raiz).scrollPaddingTop) || 0), onComplete: () => { modo = 'livre'; } });
+    lenis.scrollTo(el, { duration: 1.3, lock: true, force: true, offset: -(parseFloat(getComputedStyle(raiz).scrollPaddingTop) || 0), onComplete: () => { modo = 'livre'; indice = FIM; cabeca = 1; sentido = 0; passagem = null; } });
     el.tabIndex = -1;
     el.focus({ preventScroll: true });
   }
@@ -244,7 +246,7 @@ async function iniciar() {
     if (modo === 'guiada' && Math.abs(scrollY - nossa) > 3) {
       if (scrollY > menu() - innerHeight / 2) { modo = 'livre'; lenis.start(); }
       else { const { i } = destino(scrollY); if (i !== indice && !passagem) saltar(i); }
-    } else if (modo === 'livre' && scrollY < menu() - innerHeight / 2) {
+    } else if (modo === 'livre' && scrollY < menu() - innerHeight * 0.35) {
       // climbing out of the menu: settle on the finished cup
       modo = 'indo';
       indice = FIM; cabeca = 1; sentido = 0; passagem = null;

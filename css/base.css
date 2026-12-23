@@ -50,8 +50,8 @@ main { position:relative; }
 /* covers the change of scene; main.js opens it from Tuca */
 #cortina { position:fixed; inset:0; z-index:2; visibility:hidden; pointer-events:none; }
 .marca { font:800 1.25rem/1 var(--titulo); letter-spacing:-.02em; text-decoration:none; white-space:nowrap; }
-#pular { position:fixed; z-index:4; right:var(--margem); bottom:calc(1.4rem + env(safe-area-inset-bottom, 0px)); background:var(--creme); color:var(--torra); font-weight:700; padding:.8rem 1.2rem; border:1.5px solid currentColor; border-radius:99px; text-decoration:none; transition:opacity .3s, visibility .3s; }
-#pular.fora, #dica.fora { opacity:0; visibility:hidden; }
+#pular, #subir { position:fixed; z-index:4; right:var(--margem); bottom:calc(1.4rem + env(safe-area-inset-bottom, 0px)); background:var(--creme); color:var(--torra); font-weight:700; padding:.8rem 1.2rem; border:1.5px solid currentColor; border-radius:99px; text-decoration:none; transition:opacity .3s, visibility .3s; }
+#pular.fora, #subir.fora, #dica.fora { opacity:0; visibility:hidden; }
 
 /* shown only while the descent waits for the visitor */
 #dica { position:fixed; z-index:4; left:var(--margem); bottom:calc(1.4rem + env(safe-area-inset-bottom, 0px)); display:flex; align-items:center; gap:.7rem; padding:.5rem 0; background:none; color:var(--torra); font-weight:500; line-height:1.2; text-align:left; transition:opacity .5s, visibility .5s, color .4s; }
@@ -83,7 +83,7 @@ main { position:relative; }
 @keyframes girar { to { transform:rotate(360deg); } }
 
 /* no WebGL: plain readable sections */
-.sem3d #palco, .sem3d #pular { display:none; }
+.sem3d #palco, .sem3d #pular, .sem3d #subir { display:none; }
 .sem3d .cena { height:auto; }
 .sem3d .texto { height:auto; min-height:60vh; }
 .sem3d .escura { background:var(--torra); }
@@ -99,6 +99,11 @@ main { position:relative; }
   .texto h1, .texto h2 { font-size:clamp(2.2rem, 10vw, 3rem); }
 }
 @media (prefers-reduced-motion: reduce) { *, *::before { transition-duration:.01s !important; } #dica .trilho::before { animation:none; } }
+/* the label only beside the finished cup: over the menu and the store the arrow alone covers less */
+#subir { display:grid; grid-auto-flow:column; gap:.4rem; place-content:center; align-items:center; min-width:3rem; height:3rem; padding:0 1.1rem; }
+#topo.solido ~ #subir { padding:0; }
+#topo.solido ~ #subir .rotulo { display:none; }
+@media (max-width:760px) { #subir { padding:0; } #subir .rotulo { display:none; } }
 @media (max-width:360px) { #pular, #dica { font-size:.85rem; } #pular { padding-inline:.8rem; } #dica { gap:.4rem; } }
 /* phone lying down */
 @media (max-height:480px) {
