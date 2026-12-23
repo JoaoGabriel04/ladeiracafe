@@ -1,0 +1,55 @@
+/* loja, localização e rodapé */
+.lj-loja { padding:clamp(5rem, 10vw, 9rem) var(--margem) clamp(4rem, 8vw, 7rem); }
+.lj-titulo { font-size:clamp(2.7rem, 7.5vw, 6.5rem); font-weight:800; color:var(--verde); max-width:11ch; margin-bottom:clamp(2rem, 4vw, 3.5rem); }
+
+/* fundo visível enquanto a foto não chega */
+.lj-foto { background:#dcc4a2; border-radius:4px; }
+.lj-foto img, .lj-mapa img { width:100%; height:100%; object-fit:cover; color:var(--torra); font-size:.95rem; }
+.lj-foto img { border-radius:inherit; }
+
+/* a fachada sangra pela direita */
+.lj-fachada { aspect-ratio:16/10; margin-right:calc(-1 * var(--margem)); border-radius:4px 0 0 4px; }
+
+.lj-casa { display:grid; grid-template-columns:minmax(0, 5fr) minmax(0, 6fr); gap:clamp(2rem, 7vw, 7rem); margin-top:clamp(2rem, 5vw, 4rem); align-items:start; }
+.lj-historia > p { font:500 clamp(1.35rem, 2.2vw, 1.85rem)/1.4 var(--titulo); max-width:24ch; }
+.lj-historia h3 { font-size:1.5rem; color:var(--verde); margin:3rem 0 .5rem; }
+.lj-horas { max-width:26rem; }
+.lj-horas div { display:flex; flex-wrap:wrap; justify-content:space-between; gap:.25rem 1rem; padding:.85rem 0; border-bottom:1px solid rgba(42,21,16,.2); }
+.lj-horas dd { font-weight:700; font-variant-numeric:tabular-nums; }
+.lj-interior { aspect-ratio:1; margin-top:clamp(0rem, 6vw, 5rem); }
+
+.lj-local { position:relative; }
+.lj-mapa { position:relative; aspect-ratio:16/9; min-height:30rem; width:100%; background:#d5dcc4; }
+.lj-mapa img { display:block; position:absolute; inset:0; }
+/* a ponta do pino fica no centro exato da imagem */
+.lj-pino { position:absolute; left:50%; top:50%; width:clamp(3.5rem, 6vw, 5rem); transform:translate(-50%, -97.5%); filter:drop-shadow(0 6px 5px rgba(42,21,16,.35)); }
+.lj-credito { position:absolute; right:0; bottom:0; background:var(--creme); padding:.2rem .6rem; font-size:.8rem; }
+.lj-cartao { position:absolute; left:var(--margem); bottom:2.5rem; width:min(23rem, 34%); min-width:17rem; background:var(--creme); padding:2rem; border-radius:4px 28px 4px 4px; box-shadow:0 18px 40px -18px rgba(42,21,16,.5); }
+.lj-cartao h2 { font-size:clamp(1.8rem, 3vw, 2.5rem); color:var(--verde); margin-bottom:1rem; }
+.lj-cartao address { font-style:normal; font-weight:700; }
+.lj-cartao p { margin:.5rem 0 1.5rem; }
+.lj-oculto { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap; }
+
+/* o topo do rodapé é a ladeira */
+.lj-rodape { --ladeira:clamp(2.5rem, 7vw, 6rem); background:var(--verde); color:var(--creme); padding:calc(var(--ladeira) + 3rem) var(--margem) 6rem; clip-path:polygon(0 0, 100% var(--ladeira), 100% 100%, 0 100%); }
+.lj-assina { font:800 clamp(3rem, 13vw, 11rem)/.95 var(--titulo); letter-spacing:-.035em; margin-bottom:2.5rem; }
+.lj-email { font-size:1.2rem; }
+.lj-email a { display:inline-block; font-weight:700; text-underline-offset:.25em; overflow-wrap:anywhere; }
+.lj-rodape nav { display:flex; flex-wrap:wrap; gap:.25rem 1.6rem; margin:1.5rem 0 3rem; }
+.lj-rodape nav a { padding:.6rem 0; text-underline-offset:.3em; }
+.lj-aviso { max-width:36rem; font-size:.95rem; border-top:1px solid rgba(246,235,221,.3); padding-top:1.2rem; }
+
+@media (max-width:760px) {
+  .lj-casa { grid-template-columns:minmax(0, 1fr); }
+  .lj-interior { margin:0 calc(-1 * var(--margem)) 0 2.5rem; border-radius:4px 0 0 4px; }
+  .lj-mapa { aspect-ratio:4/5; min-height:0; max-height:75svh; }
+  .lj-cartao { position:relative; left:auto; bottom:auto; width:auto; min-width:0; margin:-1px 0 0; padding:2rem var(--margem) 2.5rem; border-radius:0; box-shadow:none; }
+}
+
+/* revelação discreta: sem suporte, a foto aparece inteira */
+@media (prefers-reduced-motion:no-preference) {
+  @supports (animation-timeline:view()) {
+    .lj-foto { animation:lj-revela linear both; animation-timeline:view(); animation-range:entry 0% entry 70%; }
+  }
+}
+@keyframes lj-revela { from { clip-path:inset(12% 8% 0 0); } to { clip-path:inset(0); } }

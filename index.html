@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ladeira Café | Do cafezal à xícara</title>
+<meta name="description" content="Desça a ladeira com o Tuca, do cafezal até a xícara. Cafeteria fictícia na Vila Madalena, São Paulo.">
+<link rel="icon" href="data:,">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=Figtree:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/descida.css">
+<link rel="stylesheet" href="css/chegada.css">
+<link rel="stylesheet" href="css/cardapio.css">
+<link rel="stylesheet" href="css/loja.css">
+<noscript><style>#entrada, #palco, #som, #pular { display:none !important; }</style></noscript>
+<script type="importmap">
+{ "imports": {
+  "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+  "lenis": "https://cdn.jsdelivr.net/npm/lenis@1.1.20/dist/lenis.mjs",
+  "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+} }
+</script>
+</head>
+<body>
+
+<div id="entrada">
+  <div class="anel" aria-hidden="true"></div>
+  <p class="marca">Ladeira Café</p>
+  <p id="pct" role="status">0%</p>
+  <div class="acoes" hidden>
+    <button id="entrar">Entrar</button>
+    <button id="entrar-mudo" class="discreto">Entrar sem som</button>
+  </div>
+</div>
+
+<header id="topo">
+  <a class="marca" href="#cafezal">Ladeira Café</a>
+  <nav aria-label="Principal">
+    <a href="#cafezal">Início</a>
+    <a href="#cardapio">Cardápio</a>
+    <a href="#loja">Nossa loja</a>
+    <a href="#contato">Contato</a>
+  </nav>
+  <button id="som" class="discreto" aria-pressed="false">Som</button>
+</header>
+<a id="pular" href="#cardapio">Pular para o cardápio</a>
+
+<canvas id="palco" aria-hidden="true"></canvas>
+
+<div id="cortina" aria-hidden="true"></div>
+
+<main>
+  <section class="cena" id="cafezal" style="--altura:260"><div class="texto"><h1>Todo café começa lá em cima.</h1><p>O Tuca também.</p></div></section>
+  <section class="cena" id="ladeira" style="--altura:300"><div class="texto"><h2>Aí é só descer.</h2><p>Colhido no ponto, sem pressa. A pressa é do Tuca.</p></div></section>
+  <section class="cena escura" id="torra" style="--altura:220"><div class="texto"><h2>Esquenta.</h2><p>Torra média, em lotes pequenos, toda semana.</p></div></section>
+  <section class="cena escura" id="moagem" style="--altura:420"><div class="texto"><h2>Vira pó. E perfume.</h2><p>Moído na hora, para cada xícara.</p></div></section>
+  <section class="cena" id="xicara" style="--altura:300"><div class="texto"><h2>Chegamos.</h2><p>Agora é com você.</p><a class="botao" href="#cardapio">Ver o cardápio</a></div></section>
+  <div id="depois">
+<!-- parte:cardapio -->
+<section id="cardapio" aria-labelledby="cd-titulo">
+  <header class="cd-topo">
+    <h2 id="cd-titulo">Cardápio</h2>
+    <ul class="cd-legenda" aria-label="Legenda">
+      <li><span class="cd-tag cd-tag-v">V</span> Vegano</li>
+      <li><span class="cd-tag cd-tag-sg">SG</span> Sem glúten na receita</li>
+    </ul>
+  </header>
+  <div class="cd-corpo">
+    <div class="cd-abas" role="tablist" aria-label="Categorias do cardápio">
+      <button type="button" class="cd-aba" role="tab" id="cd-aba-quentes" aria-controls="cd-quentes" aria-selected="true" tabindex="0">Clássicos quentes</button>
+      <button type="button" class="cd-aba" role="tab" id="cd-aba-gelados" aria-controls="cd-gelados" aria-selected="false" tabindex="-1">Gelados</button>
+      <button type="button" class="cd-aba" role="tab" id="cd-aba-filtrados" aria-controls="cd-filtrados" aria-selected="false" tabindex="-1">Métodos filtrados</button>
+      <button type="button" class="cd-aba" role="tab" id="cd-aba-chas" aria-controls="cd-chas" aria-selected="false" tabindex="-1">Chás e chocolates</button>
+      <button type="button" class="cd-aba" role="tab" id="cd-aba-salgados" aria-controls="cd-salgados" aria-selected="false" tabindex="-1">Salgados</button>
+      <button type="button" class="cd-aba" role="tab" id="cd-aba-doces" aria-controls="cd-doces" aria-selected="false" tabindex="-1">Doces</button>
+      <button type="button" class="cd-aba" role="tab" id="cd-aba-brunch" aria-controls="cd-brunch" aria-selected="false" tabindex="-1">Brunch</button>
+      <button type="button" class="cd-aba" role="tab" id="cd-aba-levar" aria-controls="cd-levar" aria-selected="false" tabindex="-1">Para levar</button>
+    </div>
+    <div class="cd-lousa">
+      <div class="cd-painel" id="cd-quentes">
+        <h3>Clássicos quentes</h3>
+        <ul class="cd-itens">
+          <li><span class="cd-nome">Espresso da Ladeira</span><span class="cd-preco">R$ 8</span><p>Curto, encorpado, com crema cor de caramelo.</p><span class="cd-tags"><span class="cd-tag cd-tag-v"><span aria-hidden="true">V</span><span class="cd-sr">, vegano</span></span><span class="cd-tag cd-tag-sg"><span aria-hidden="true">SG</span><span class="cd-sr">, sem glúten na receita</span></span></span></li>
+          <li><span class="cd-nome">Espresso duplo</span><span class="cd-preco">R$ 11</span><p>Duas doses, para ladeira acima e abaixo.</p><span class="cd-tags"><span class="cd-tag cd-tag-v"><span aria-hidden="true">V</span><span class="cd-sr">, vegano</span></span><span class="cd-tag cd-tag-sg"><span aria-hidden="true">SG</span><span class="cd-sr">, sem glúten na receita</span></span></span></li>
+          <li><span class="cd-nome">Coado da casa</span><span class="cd-preco">R$ 10</span><p>Passado no filtro, limpo e com cheiro de manhã.</p><span class="cd-tags"><span class="cd-tag cd-tag-v"><span aria-hidden="true">V</span><span class="cd-sr">, vegano</span></span><span class="cd-tag cd-tag-sg"><span aria-hidden="true">SG</span><span class="cd-sr">, sem glúten na receita</span></span></span></li>
+          <li><span class="cd-nome">Pingado de padaria</span><span class="cd-preco">R$ 9</span><p>Café forte com um pingo de leite, no copo.</p><span class="cd-tags"><span class="cd-tag cd-tag-sg"><span aria-hidden="true">SG</span><span class="cd-sr">, sem glúten na receita</span></span></span></li>
+          <li><span class="cd-nome">Cappuccino</span><span class="cd-preco">R$ 16</span><p>Espresso, leite vaporizado e espuma firme.</p><span class="cd-tags"><span class="cd-tag cd-tag-sg"><span aria-hidden="true">SG</span><span class="cd-sr">, sem glúten na receita</span></span></span></li>
+          <li><span class="cd-nome">Latte</span><span class="cd-preco">R$ 17</span><p>Bastante leite cremoso e um espresso por baixo.</p><span class="cd-tags"><span class="cd-tag cd-tag-sg"><span aria-hidden="true">SG</span><span class="cd-sr">, sem glúten na receita</span></span></span></li>
+          <li><span class="cd-nome">Flat white</span><span class="cd-preco">R$ 18</span><p>Espresso duplo e microespuma fina como seda.</p><span class="cd-tags"><span class="cd-tag cd-tag-sg"><span aria-hidden="true">SG</span><span class="cd-sr">, sem glúten na receita</span></span></span></li>
+          <li><span class="cd-nome">Mocha com cacau 70%</span><span class="cd-preco">R$ 20</span><p>Cacau amargo derretido no espresso com leite.</p><span class="cd-tags"><span class="cd-tag cd-tag-sg"><span aria-hidden="true">SG</span><span class="cd-sr">, sem glúten na receita</span></span></span></li>
+        </ul>
+      </div>
+      <div class="cd-painel" id="cd-gelados">
+        <h3>Gelados</h3>
+        <ul class="cd-itens">
+          <li><span class="cd-nome">Cold brew 18h</span><span class="cd-preco">R$ 18</span><p>Dezoito horas em água fria, doce sem açúcar.</p><span class="cd-tags"><span class="cd-tag cd-tag-v"><span aria-hidden="true">V</span><span class="cd-sr">, vegano</span></span><span class="cd-tag cd-tag-sg"><span aria-hidden="true">SG</span><span class="cd-sr">, sem glúten na receita</span></span></span></li>
+          <li><span class="cd-nome">Espresso tônica com laranja</span><span class="cd-preco">R$ 21</span><p>Borbulhas, casca de laranja e espresso por cima.</p><span class="cd-tags"><span class="cd-tag cd-tag-v"><span aria-hidden="true">V</span><span class="cd-sr">, vegano</span></span><span class="cd-tag cd-tag-sg"><span aria-hidden="true">SG</span><span class="cd-sr">, sem glúten na receita</span></span></span></li>
+          <li><span class="cd-nome">Latte gelado de doce de leite</span><span class="cd-preco">R$ 22</span><p>Doce de leite no fundo, gelo e café em camadas.</p><span class="cd-tags"><span class="cd-tag cd-tag-sg"><span aria-hidden="true">SG</span><span class="cd-sr">, sem glúten na receita</span></span></span></li>
+          <li><span class="cd-nome">Coco gelado com espresso</span><span class="cd-preco">R$ 22</span><p>Água e creme de coco batidos com espresso.</p><span class="cd-tags"><span class="cd-tag cd-tag-v"><span aria-hidden="true">V</span><span class="cd-sr">, vegano</span></span><span class="cd-tag cd-tag-sg"><span aria-hidden="true">SG</span><span class="cd-sr">, sem glúten na receita</span></span></span></li>
+          <li><span class="cd-nome">Frapê do Tuca, com paçoca</span><span class="cd-preco">R$ 25</span><p>Café batido com gelo e paçoca esfarelada.</p><span class="cd-tags"><span class="cd-tag cd-tag-sg"><span aria-hidden="true">SG</span><span class="cd-sr">, sem glúten na receita</span></span></span></li>
+          <li><span class="cd-nome">Affogato</span><span class="cd-preco">R$ 23</span><p>Sorvete de creme afogado em espresso quente.</p><span class="cd-tags"><span class="cd-tag cd-tag-sg"><span aria-hidden="true">SG</span><span class="cd-sr">, sem glúten na receita</span></span></span></li>
+        </ul>
+      </div>
+      <div class="cd-painel" id="cd-filtrados">
+        <h3>Métodos filtrados</h3>
+        <ul class="cd-itens">
+          <li><span class="cd-nome">V60</span><span class="cd-preco">R$ 18</span><p>Xícara leve e perfumada, que realça a fruta.</p><span class="cd-tags"><span class="cd-tag cd-tag-v"><span aria-hidden="true">V</span><span class="cd-sr">, vegano</span></span><span class="cd-tag cd-tag-sg"><span aria-hidden="true">SG</span><span class="cd-sr">, sem glúten na receita</span></span></span></li>
+          <li><span class="cd-nome">Chemex para dois</span><span class="cd-preco">R$ 32</span><p>Filtro grosso, café cristalino para dividir.</p><span class="cd-tags"><span class="cd-tag cd-tag-v"><span aria-hidden="true">V</span><span class="cd-sr">, vegano</span></span><span class="cd-tag cd-tag-sg"><span aria-hidden="true">SG</span><span class="cd-sr">, sem glúten na receita</span></span></span></li>
+          <li><span class="cd-nome">AeroPress</span><span class="cd-preco">R$ 18</span><p>Extração sob pressão, redonda e intensa.</p><span class="cd-tags"><span class="cd-tag cd-tag-v"><span aria-hidden="true">V</span><span class="cd-sr">, vegano</span></span><span class="cd-tag cd-tag-sg"><span aria-hidden="true">SG</span><span class="cd-sr">, sem glúten na receita</span></span></span></li>
+          <li><span class="cd-nome">Prensa francesa</span><span class="cd-preco">R$ 20</span><p>Imersão de quatro minutos, corpo bem cheio.</p><span class="cd-tags"><span class="cd-tag cd-tag-v"><span aria-hidden="true">V</span><span class="cd-sr">, vegano</span></span><span class="cd-tag cd-tag-sg"><span aria-hidden="true">SG</span><span class="cd-sr">, sem glúten na receita</span></span></span></li>
+          <li><span class="cd-nome">Sifão</span><span class="cd-preco">R$ 34</span><p>Feito a vapor no balcão, com direito a plateia.</p><span class="cd-tags"><span class="cd-tag cd-tag-v"><span aria-hidden="true">V</span><span class="cd-sr">, vegano</span></span><span class="cd-tag cd-tag-sg"><span aria-hidden="true">SG</span><span class="cd-sr">, sem glúten na receita</span></span></span></li>
+          <li><span class="cd-nome">Degustação de três origens</span><span class="cd-preco">R$ 38</span><p>Três xícaras lado a lado para comparar.</p><span class="cd-tags"><span class="cd-tag cd-tag-v"><span aria-hidden="true">V</span><span class="cd-sr">, vegano</span></span><span class="cd-tag cd-tag-sg"><span aria-hidden="true">SG</span><span class="cd-sr">, sem glúten na receita</span></span></span></li>
+        </ul>
+      </div>
+      <div class="cd-painel" id="cd-chas">
+        <h3>Chás e chocolates</h3>
+        <ul class="cd-itens">
+          <li><span class="cd-nome">Chá mate tostado com limão</span><span class="cd-preco">R$ 12</span><p>Mate bem tostado, limão-cravo espremido.</p><span class="cd-tags"><span class="cd-tag cd-tag-v"><span aria-hidden="true">V</span><span class="cd-sr">, vegano</span></span><span class="cd-tag cd-tag-sg"><span aria-hidden="true">SG</span><span class="cd-sr">, sem glúten na receita</span></span></span></li>
+          <li><span class="cd-nome">Chai cremoso</span><span class="cd-preco">R$ 19</span><p>Chá preto, canela, cardamomo e leite quente.</p><span class="cd-tags"><span class="cd-tag cd-tag-sg"><span aria-hidden="true">SG</span><span class="cd-sr">, sem glúten na receita</span></span></span></li>
+          <li><span class="cd-nome">Matcha latte</span><span class="cd-preco">R$ 23</span><p>Matcha batido na hora com leite vaporizado.</p><span class="cd-tags"><span class="cd-tag cd-tag-sg"><span aria-hidden="true">SG</span><span class="cd-sr">, sem glúten na receita</span></span></span></li>
+          <li><span class="cd-nome">Hibisco com frutas vermelhas</span><span class="cd-preco">R$ 15</span><p>Vermelho vivo, azedinho, quente ou com gelo.</p><span class="cd-tags"><span class="cd-tag cd-tag-v"><span aria-hidden="true">V</span><span class="cd-sr">, vegano</span></span><span class="cd-tag cd-tag-sg"><span aria-hidden="true">SG</span><span class="cd-sr">, sem glúten na receita</span></span></span></li>
+          <li><span class="cd-nome">Chocolate quente cremoso</span><span class="cd-preco">R$ 20</span><p>Grosso de colher, feito com cacau de verdade.</p><span class="cd-tags"><span class="cd-tag cd-tag-sg"><span aria-hidden="true">SG</span><span class="cd-sr">, sem glúten na receita</span></span></span></li>
+          <li><span class="cd-nome">Chocolate branco com cumaru</span><span class="cd-preco">R$ 22</span><p>Macio e perfumado, lembra baunilha e amêndoa.</p><span class="cd-tags"><span class="cd-tag cd-tag-sg"><span aria-hidden="true">SG</span><span class="cd-sr">, sem glúten na receita</span></span></span></li>
+        </ul>
+      </div>
+      <div class="cd-painel" id="cd-salgados">
+        <h3>Salgados</h3>
+        <ul class="cd-itens">
+          <li><span class="cd-nome">Pão de queijo da serra</span><span class="cd-preco">R$ 9</span><p>Casquinha crocante, miolo puxento de queijo.</p><span class="cd-tags"><span class="cd-tag cd-tag-sg"><span aria-hidden="true">SG</span><span class="cd-sr">, sem glúten na receita</span></span></span></li>
+          <li><span class="cd-nome">Pão na chapa com requeijão</span><span class="cd-preco">R$ 13</span><p>Francês prensado na chapa, dourado na borda.</p></li>
+          <li><span class="cd-nome">Croissant de presunto e queijo</span><span class="cd-preco">R$ 22</span><p>Folhado amanteigado, queijo derretendo.</p></li>
+          <li><span class="cd-nome">Coxinha de jaca</span><span class="cd-preco">R$ 14</span><p>Jaca verde desfiada e temperada, casca sequinha.</p><span class="cd-tags"><span class="cd-tag cd-tag-v"><span aria-hidden="true">V</span><span class="cd-sr">, vegano</span></span></span></li>
+          <li><span class="cd-nome">Quiche de alho-poró</span><span class="cd-preco">R$ 21</span><p>Massa quebradiça e recheio cremoso ao forno.</p></li>
+          <li><span class="cd-nome">Tostex de queijo canastra</span><span class="cd-preco">R$ 27</span><p>Canastra curado derretido entre fatias tostadas.</p></li>
+        </ul>
+      </div>
+      <div class="cd-painel" id="cd-doces">
+        <h3>Doces</h3>
+        <ul class="cd-itens">
+          <li><span class="cd-nome">Bolo de fubá com goiabada</span><span class="cd-preco">R$ 14</span><p>Fubá fofinho com goiabada derretida no meio.</p></li>
+          <li><span class="cd-nome">Bolo de cenoura com brigadeiro</span><span class="cd-preco">R$ 16</span><p>Cobertura de brigadeiro que escorre pelos lados.</p></li>
+          <li><span class="cd-nome">Brownie de castanha-do-pará</span><span class="cd-preco">R$ 17</span><p>Denso no meio, casquinha fina e castanha.</p><span class="cd-tags"><span class="cd-tag cd-tag-sg"><span aria-hidden="true">SG</span><span class="cd-sr">, sem glúten na receita</span></span></span></li>
+          <li><span class="cd-nome">Cookie de café</span><span class="cd-preco">R$ 12</span><p>Crocante nas bordas, café moído na massa.</p><span class="cd-tags"><span class="cd-tag cd-tag-v"><span aria-hidden="true">V</span><span class="cd-sr">, vegano</span></span></span></li>
+          <li><span class="cd-nome">Cheesecake de maracujá</span><span class="cd-preco">R$ 22</span><p>Creme de queijo com calda azedinha e sementes.</p></li>
+          <li><span class="cd-nome">Pudim de café</span><span class="cd-preco">R$ 16</span><p>Lisinho, com calda escura de café coado.</p><span class="cd-tags"><span class="cd-tag cd-tag-sg"><span aria-hidden="true">SG</span><span class="cd-sr">, sem glúten na receita</span></span></span></li>
+        </ul>
+      </div>
+      <div class="cd-painel" id="cd-brunch">
+        <h3>Brunch</h3>
+        <ul class="cd-itens">
+          <li><span class="cd-nome">Tapioca de queijo coalho e mel</span><span class="cd-preco">R$ 24</span><p>Coalho tostado na goma e um fio de mel.</p><span class="cd-tags"><span class="cd-tag cd-tag-sg"><span aria-hidden="true">SG</span><span class="cd-sr">, sem glúten na receita</span></span></span></li>
+          <li><span class="cd-nome">Ovos mexidos no pão de fermentação natural</span><span class="cd-preco">R$ 29</span><p>Ovos cremosos sobre fatia grossa e tostada.</p></li>
+          <li><span class="cd-nome">Toast de abacate com tomate assado</span><span class="cd-preco">R$ 31</span><p>Abacate amassado com limão e tomate adocicado.</p><span class="cd-tags"><span class="cd-tag cd-tag-v"><span aria-hidden="true">V</span><span class="cd-sr">, vegano</span></span></span></li>
+          <li><span class="cd-nome">Panqueca de banana e aveia</span><span class="cd-preco">R$ 28</span><p>Alta e macia, com banana caramelizada.</p></li>
+          <li><span class="cd-nome">Iogurte com granola da casa</span><span class="cd-preco">R$ 25</span><p>Iogurte espesso, granola tostada e fruta fresca.</p></li>
+          <li><span class="cd-nome">Brunch da Ladeira para dois</span><span class="cd-preco">R$ 89</span><p>Mesa farta: pães, ovos, frutas, bolo e café.</p></li>
+        </ul>
+      </div>
+      <div class="cd-painel" id="cd-levar">
+        <h3>Para levar</h3>
+        <ul class="cd-itens">
+          <li><span class="cd-nome">Grão da casa 250 g</span><span class="cd-preco">R$ 46</span><p>Torra média, notas de chocolate e rapadura.</p><span class="cd-tags"><span class="cd-tag cd-tag-v"><span aria-hidden="true">V</span><span class="cd-sr">, vegano</span></span><span class="cd-tag cd-tag-sg"><span aria-hidden="true">SG</span><span class="cd-sr">, sem glúten na receita</span></span></span></li>
+          <li><span class="cd-nome">Grão especial da serra 250 g</span><span class="cd-preco">R$ 62</span><p>Lote pequeno de altitude, final frutado.</p><span class="cd-tags"><span class="cd-tag cd-tag-v"><span aria-hidden="true">V</span><span class="cd-sr">, vegano</span></span><span class="cd-tag cd-tag-sg"><span aria-hidden="true">SG</span><span class="cd-sr">, sem glúten na receita</span></span></span></li>
+          <li><span class="cd-nome">Kit coado</span><span class="cd-preco">R$ 129</span><p>Suporte, filtros e café para coar em casa.</p></li>
+          <li><span class="cd-nome">Caneca do Tuca</span><span class="cd-preco">R$ 58</span><p>Cerâmica com o tatu rolando em volta.</p></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+  <p class="cd-nota">Preços ilustrativos. Nossa cozinha manipula leite, ovos, trigo, castanhas e soja.</p>
+</section>
+<!-- fim:cardapio -->
+<!-- parte:loja -->
+<section id="loja" class="lj-loja" aria-labelledby="lj-loja-titulo">
+  <h2 id="lj-loja-titulo" class="lj-titulo">A casa no meio da ladeira</h2>
+
+  <figure class="lj-fachada lj-foto">
+    <img src="ativos/fachada.webp" width="1600" height="1000" loading="lazy" alt="Fachada do Ladeira Café, com portão verde, numa rua inclinada">
+  </figure>
+
+  <div class="lj-casa">
+    <div class="lj-historia">
+      <p>Portão verde, balcão de madeira e uma mesa comprida onde todo mundo acaba conversando. A torra acontece nos fundos, e o cheiro chega antes de você.</p>
+      <h3 id="lj-horarios">Horários</h3>
+      <dl class="lj-horas" aria-labelledby="lj-horarios">
+        <div><dt>Segunda a sexta</dt><dd>7h30 às 20h</dd></div>
+        <div><dt>Sábado</dt><dd>8h às 20h</dd></div>
+        <div><dt>Domingo</dt><dd>9h às 18h</dd></div>
+      </dl>
+    </div>
+    <figure class="lj-interior lj-foto">
+      <img src="ativos/interior.webp" width="1200" height="1200" loading="lazy" alt="Interior do café, com balcão de madeira e uma mesa comprida">
+    </figure>
+  </div>
+</section>
+
+<section id="localizacao" class="lj-local" aria-labelledby="lj-local-titulo">
+  <div class="lj-mapa">
+    <img src="ativos/mapa.webp" width="1600" height="900" loading="lazy" alt="Mapa da Vila Madalena, com o marcador do Ladeira Café na Rua Aspicuelta">
+    <svg class="lj-pino" viewBox="0 0 64 80" aria-hidden="true" focusable="false">
+      <path d="M32 78C20 60 4 47 4 31a28 28 0 1 1 56 0c0 16-16 29-28 47Z" fill="#1F3B2C" stroke="#F6EBDD" stroke-width="3"/>
+      <circle cx="32" cy="31" r="20" fill="#F6EBDD"/>
+      <!-- tatu-bola enrolado: carapaça com o sulco de um grão de café -->
+      <circle cx="32" cy="31" r="16" fill="#C98B4B"/>
+      <path d="M36 15.5C24 23 42 37 28 46.5" fill="none" stroke="#2A1510" stroke-width="3.5" stroke-linecap="round"/>
+      <path d="M22 20q-5 11 0 22M42 20q5 11 0 22" fill="none" stroke="#2A1510" stroke-width="1.6" stroke-linecap="round"/>
+    </svg>
+    <p class="lj-credito">© <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap contributors</a></p>
+  </div>
+  <div class="lj-cartao">
+    <h2 id="lj-local-titulo">Desça até aqui</h2>
+    <address>Rua Aspicuelta, Vila Madalena,<br>São Paulo, SP</address>
+    <p>Sem número, porque a loja não existe.</p>
+    <a class="botao" href="https://www.openstreetmap.org/search?query=Rua%20Aspicuelta%2C%20Vila%20Madalena%2C%20S%C3%A3o%20Paulo" target="_blank" rel="noopener">Como chegar<span class="lj-oculto"> (abre em nova aba)</span></a>
+  </div>
+</section>
+<!-- fim:loja -->
+  </div>
+</main>
+<!-- parte:rodape -->
+<footer id="contato" class="lj-rodape">
+  <p class="lj-assina">Ladeira Café</p>
+  <p class="lj-email">Fale com a gente: <a href="mailto:ola@ladeiracafe.example">ola@ladeiracafe.example</a></p>
+  <nav aria-label="Rodapé">
+    <a href="#cafezal">Início</a>
+    <a href="#cardapio">Cardápio</a>
+    <a href="#loja">Nossa loja</a>
+    <a href="#localizacao">Como chegar</a>
+  </nav>
+  <p class="lj-aviso">Ladeira Café é uma marca fictícia, criada como demonstração. As fotos da loja foram geradas por inteligência artificial.</p>
+</footer>
+<!-- fim:rodape -->
+
+<script type="module" src="js/main.js"></script>
+<script type="module" src="js/cardapio.js"></script>
+</body>
+</html>

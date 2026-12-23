@@ -1,0 +1,77 @@
+:root {
+  --creme:#F6EBDD; --verde:#1F3B2C; --torra:#2A1510; --brasa:#F26A1B; --caramelo:#C98B4B;
+  --titulo:"Bricolage Grotesque", system-ui, sans-serif;
+  --corpo:"Figtree", system-ui, sans-serif;
+  --margem:clamp(1.25rem, 6vw, 6rem);
+}
+* { margin:0; padding:0; box-sizing:border-box; }
+html { background:var(--creme); color:var(--torra); font:400 1.0625rem/1.6 var(--corpo); scroll-padding-top:4.5rem; }
+body.presa { overflow:hidden; height:100vh; }
+img { max-width:100%; display:block; }
+a { color:inherit; }
+h1, h2, h3 { font-family:var(--titulo); line-height:1.02; letter-spacing:-.025em; text-wrap:balance; }
+:focus-visible { outline:3px solid var(--brasa); outline-offset:3px; }
+
+button, .botao { display:inline-block; font:700 1rem/1 var(--corpo); padding:1rem 1.6rem; border:0; border-radius:99px; background:var(--verde); color:var(--creme); text-decoration:none; cursor:pointer; transition:transform .2s cubic-bezier(.2,.7,.2,1), background .2s; }
+button:hover, .botao:hover { background:#2b5340; }
+button:active, .botao:active { transform:scale(.96); }
+.discreto { background:none; color:inherit; box-shadow:inset 0 0 0 1.5px currentColor; }
+.discreto:hover { background:rgba(125,90,60,.18); }
+
+#palco { position:fixed; inset:0; width:100%; height:100%; display:block; }
+main { position:relative; }
+.cena { height:calc(var(--altura) * 1vh); }
+.texto { position:sticky; top:0; height:100vh; height:100svh; display:flex; flex-direction:column; justify-content:center; align-items:flex-start; gap:1rem; padding:5rem var(--margem); max-width:calc(var(--margem) + 30rem); }
+/* sticky would start scrolling away halfway through a scene; main.js fades each text */
+.js:not(.sem3d) .texto { position:fixed; left:0; }
+.texto h1, .texto h2 { font-size:clamp(2.6rem, 5.6vw, 5rem); font-weight:800; }
+.texto p { font-size:1.2rem; max-width:24rem; }
+.escura { color:var(--creme); }
+#depois { position:relative; background:var(--creme); }
+
+#topo { position:fixed; inset:0 0 auto; z-index:4; display:flex; align-items:center; gap:1.5rem; padding:.7rem var(--margem); color:var(--torra); transition:color .4s, background .4s; }
+#topo.claro { color:var(--creme); }
+/* keeps the menu readable over plants and rings */
+.js:not(.sem3d) #topo:not(.solido)::before { content:''; position:absolute; z-index:-1; inset:0 0 -2rem; pointer-events:none; background:linear-gradient(rgba(246,235,221,.92) 30%, rgba(246,235,221,0)); }
+.js:not(.sem3d) #topo.claro::before { background:linear-gradient(rgba(26,11,5,.85) 30%, rgba(26,11,5,0)); }
+#topo.solido { background:var(--creme); }
+#topo nav { display:flex; gap:1.4rem; margin-left:auto; }
+#topo nav a { text-decoration:none; font-weight:500; padding:.6rem 0; }
+#topo nav a:hover { text-decoration:underline; text-underline-offset:.3em; }
+#som { padding:.6rem 1rem; font-size:.9rem; }
+/* covers the change of scene; main.js opens it from Tuca */
+#cortina { position:fixed; inset:0; z-index:2; visibility:hidden; pointer-events:none; }
+.marca { font:800 1.25rem/1 var(--titulo); letter-spacing:-.02em; text-decoration:none; white-space:nowrap; }
+#pular { position:fixed; z-index:4; right:var(--margem); bottom:1.4rem; background:var(--creme); color:var(--torra); font-weight:700; padding:.8rem 1.2rem; border:1.5px solid currentColor; border-radius:99px; text-decoration:none; transition:opacity .3s, visibility .3s; }
+#pular.fora { opacity:0; visibility:hidden; }
+
+#entrada { position:fixed; inset:0; z-index:9; background:var(--verde); color:var(--creme); display:none; place-content:center; justify-items:center; gap:1.2rem; transition:opacity .8s, visibility .8s; }
+.js #entrada { display:grid; }
+#entrada.fora { opacity:0; visibility:hidden; }
+#entrada .marca { font-size:clamp(2.4rem, 7vw, 4.5rem); }
+#entrada .acoes { display:flex; flex-wrap:wrap; justify-content:center; gap:.8rem; }
+#entrada [hidden] { display:none; }
+#entrar { background:var(--creme); color:var(--verde); }
+#entrar:hover { background:#fff; }
+#pct { font-variant-numeric:tabular-nums; }
+.anel { width:56px; height:56px; border-radius:50%; border:3px solid rgba(246,235,221,.2); border-top-color:var(--brasa); animation:girar .9s linear infinite; will-change:transform; }
+.pronta .anel { visibility:hidden; }
+@keyframes girar { to { transform:rotate(360deg); } }
+
+/* no WebGL: plain readable sections */
+.sem3d #palco, .sem3d #pular { display:none; }
+.sem3d .cena { height:auto; }
+.sem3d .texto { height:auto; min-height:60vh; }
+.sem3d .escura { background:var(--torra); }
+
+@media (max-width:760px) {
+  #topo { flex-wrap:wrap; gap:.2rem 1rem; padding-block:.6rem; }
+  #topo nav { order:3; width:100%; margin:0; justify-content:space-between; font-size:.95rem; }
+  #som { margin-left:auto; }
+  html { scroll-padding-top:6.5rem; }
+  .texto { justify-content:flex-end; padding-bottom:6.5rem; gap:.7rem; }
+  .texto h1, .texto h2 { font-size:clamp(2.2rem, 10vw, 3rem); }
+}
+@media (prefers-reduced-motion: reduce) { *, *::before { transition-duration:.01s !important; } }
+/* the menu page rises over the fixed 3D: fade its edge so it never slices the cup */
+.js:not(.sem3d) #depois::before { content:''; position:absolute; left:0; right:0; bottom:calc(100% - 1px); height:26vh; background:linear-gradient(transparent, var(--creme) 92%); pointer-events:none; }

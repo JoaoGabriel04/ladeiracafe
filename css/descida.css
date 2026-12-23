@@ -1,0 +1,9 @@
+/* soft cream wash behind the copy, so it keeps contrast over plants and hills */
+:where(.js:not(.sem3d)) :is(#cafezal, #ladeira) .texto {
+  background:linear-gradient(to right, rgba(246,235,221,.9), rgba(246,235,221,.74) 50%, rgba(246,235,221,0));
+}
+@media (max-width:760px) {
+  :where(.js:not(.sem3d)) :is(#cafezal, #ladeira) .texto {
+    background:linear-gradient(to top, rgba(246,235,221,.94) 34%, rgba(246,235,221,.8) 42%, rgba(246,235,221,0) 55%);
+  }
+}

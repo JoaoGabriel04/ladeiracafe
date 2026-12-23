@@ -1,0 +1,10 @@
+/* torra, moagem: the section is 200vh, so sticky text would drift up after local 0.5; main.js already fades it */
+.js:not(.sem3d) :is(#torra, #moagem) .texto { position:fixed; left:0; width:min(100%, calc(var(--margem) + 30rem)); box-sizing:border-box; pointer-events:none; }
+
+/* dark veil so cream text stays readable while the tunnel brightens */
+:is(#torra, #moagem) .texto::before { content:''; position:absolute; z-index:-1; inset:0 -8rem 0 -8rem; background:radial-gradient(closest-side, rgba(26,11,5,.86) 35%, rgba(26,11,5,.6) 65%, transparent); }
+:is(#torra, #moagem) .texto :is(h2, p) { text-shadow:0 1px 12px rgba(26,11,5,.9); }
+
+@media (max-width:760px) {
+  :is(#torra, #moagem) .texto::before { inset:0; background:linear-gradient(transparent 52%, rgba(26,11,5,.82) 66%, rgba(26,11,5,.9)); }
+}
