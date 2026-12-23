@@ -4,6 +4,6 @@
 }
 @media (max-width:760px) {
   :where(.js:not(.sem3d)) :is(#cafezal, #ladeira) .texto {
-    background:linear-gradient(to top, rgba(246,235,221,.94) 34%, rgba(246,235,221,.8) 42%, rgba(246,235,221,0) 55%);
+    background:linear-gradient(to top, var(--creme), rgba(246,235,221,.94) 34%, rgba(246,235,221,.8) 42%, rgba(246,235,221,0) 55%);
   }
 }

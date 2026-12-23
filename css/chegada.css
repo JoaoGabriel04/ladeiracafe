@@ -6,5 +6,5 @@
 :is(#torra, #moagem) .texto :is(h2, p) { text-shadow:0 1px 12px rgba(26,11,5,.9); }
 
 @media (max-width:760px) {
-  :is(#torra, #moagem) .texto::before { inset:0; background:linear-gradient(transparent 52%, rgba(26,11,5,.82) 66%, rgba(26,11,5,.9)); }
+  :is(#torra, #moagem) .texto::before { inset:0; background:linear-gradient(transparent 52%, rgba(26,11,5,.82) 66%, #1A0B05); }
 }

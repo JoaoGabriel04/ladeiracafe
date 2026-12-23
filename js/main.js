@@ -72,6 +72,15 @@ function ligarSom(ligado) {
 }
 $('#som').onclick = () => ligarSom($('#som').getAttribute('aria-pressed') !== 'true');
 
+/* browser bars: Safari copies the page background, Android reads theme-color. Both must match the edges of the scene */
+let moldura;
+function emoldurar(cor) {
+  if (moldura === cor) return;
+  moldura = cor;
+  raiz.style.backgroundColor = document.body.style.backgroundColor = $('meta[name="theme-color"]').content = cor;
+  raiz.style.setProperty('--borda', cor);
+}
+
 /* header state works with or without 3D */
 let escuro = null;   // set by the 3D loop: the header follows the scene on screen, not the scroll
 function cabecalho() {
@@ -79,6 +88,8 @@ function cabecalho() {
   const escura = escuro ?? [...document.querySelectorAll('.cena.escura')].some(s => meio >= s.offsetTop && meio < s.offsetTop + s.offsetHeight);
   const fim = scrollY + 80 >= $('#depois').offsetTop;
   $('#topo').classList.toggle('claro', escura && !fim);
+  $('#dica').classList.toggle('claro', escura && !fim);
+  emoldurar(document.body.matches('.presa') ? '#1F3B2C' : escura && !fim ? '#1A0B05' : '#F6EBDD');
   $('#topo').classList.toggle('solido', fim);
   $('#pular').classList.toggle('fora', scrollY + innerHeight * 0.7 >= $('#depois').offsetTop);
 }
@@ -90,6 +101,7 @@ function entrar(comSom) {
   ligarSom(comSom);
   $('#entrada').classList.add('fora');
   document.body.classList.remove('presa');
+  cabecalho();
   quadro();
 }
 $('#entrar').onclick = () => entrar(true);
@@ -343,6 +355,10 @@ async function iniciar() {
   ({ i: indice, local: cabeca } = destino(scrollY));
   desenhar(0);
 
+  const dica = $('#dica');
+  let espera = 0;
+  dica.onclick = () => calm ? scrollBy(0, innerHeight) : gesto(1);
+
   let antes = performance.now(), lenis = null;
   quadro = () => {
     antes = performance.now();
@@ -364,6 +380,7 @@ async function iniciar() {
     const coberto = (calm || modo !== 'guiada') && scrollY >= menu();
     renderer.domElement.style.visibility = coberto ? 'hidden' : '';
     if (coberto) {
+      dica.classList.add('fora');
       indice = FIM; cabeca = 1; sentido = 0; passagem = null;
       cortina.style.visibility = 'hidden';
       cenas.forEach(c => { c.texto.style.visibility = 'hidden'; });   // fixed text shows through the footer's slanted top
@@ -373,6 +390,9 @@ async function iniciar() {
     ponteiro.x = mix(ponteiro.x, mira.x, 1 - Math.exp(-2.5 * dt));
     ponteiro.y = mix(ponteiro.y, mira.y, 1 - Math.exp(-2.5 * dt));
     avancar(dt);
+    const parado = calm ? scrollY < innerHeight / 2 : modo === 'guiada' && !sentido && !passagem;
+    espera = parado ? espera + dt : 0;
+    dica.classList.toggle('fora', espera < 0.9);
     desenhar(dt);
   }
 
