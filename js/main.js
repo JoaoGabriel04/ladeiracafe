@@ -19,11 +19,11 @@ const leve = matchMedia('(max-width: 760px), (pointer: coarse)').matches;
 const mix = THREE.MathUtils.lerp;
 const limitar = THREE.MathUtils.clamp;
 
-raiz.classList.add('js');
-document.body.classList.add('presa');
+// the classes js/presa come from the inline script in the page: here it would be too late and the content would flash
 
 /* loading */
-let alvoPct = 0.05, pct = 0;
+let pct = window.pct0 ?? 0, alvoPct = Math.max(0.05, pct);   // carries on from the inline counter
+window.pct0 = null;
 (function contar() {
   pct = Math.min(alvoPct, pct + Math.max((alvoPct - pct) * 0.08, 0.004));
   $('#pct').textContent = Math.floor(pct * 100) + '%';
@@ -264,7 +264,7 @@ async function iniciar() {
     addEventListener('touchstart', e => { toque = e.touches[0].clientY; }, { passive: true });
     addEventListener('touchmove', e => {
       const d = toque - e.touches[0].clientY;
-      if (modo === 'livre' || e.touches.length > 1 || (d < 0 && !indice && !cabeca)) return;   // pull to refresh and pinch stay native
+      if (modo === 'livre' || e.touches.length > 1) return;   // pinch stays native
       if (e.cancelable) e.preventDefault();
       if (Math.abs(d) > 28) { toque = e.touches[0].clientY; gesto(Math.sign(d)); }
     }, { passive: false });
@@ -379,6 +379,7 @@ async function iniciar() {
     if (dt > 0.024 && dt < 0.09) lentos++; else if (dt < 0.02) lentos = Math.max(0, lentos - 1);
     if (lentos > 45 && nitidez > 0.8) { lentos = 0; nitidez = Math.max(0.75, nitidez - 0.25); renderer.setPixelRatio(nitidez); medir(); }
     if (lenis) { lenis.raf(agora); vigiar(); }
+    raiz.classList.toggle('contando', !calm && modo !== 'livre');   // tells the browser before the touch, even on a busy phone
     const coberto = (calm || modo !== 'guiada') && scrollY >= menu();
     renderer.domElement.style.visibility = coberto ? 'hidden' : '';
     if (coberto) {

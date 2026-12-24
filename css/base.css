@@ -6,6 +6,7 @@
 }
 * { margin:0; padding:0; box-sizing:border-box; }
 html { background:var(--creme); color:var(--torra); font:400 1.0625rem/1.6 var(--corpo); scroll-padding-top:4.5rem; }
+.contando, .contando body { touch-action:pinch-zoom; }
 body.presa { overflow:hidden; height:100vh; }
 img { max-width:100%; display:block; }
 a { color:inherit; }
